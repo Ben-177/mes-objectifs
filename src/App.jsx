@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import CarteSemaine from './components/CarteSemaine'
 import CarteProjet from './components/CarteProjet'
 import TachesDuJour from './components/TachesDuJour'
+import Entete from './components/Entete'
+import BarreNavigation from './components/BarreNavigation'
 
 
 function themeInitial() {
@@ -17,6 +19,8 @@ const projets = [
 ]
 
 export default function App() {
+
+  const [onglet, setOnglet] = useState('Accueil')
   const [theme, setTheme] = useState(themeInitial)
 
   useEffect(() => {
@@ -25,16 +29,8 @@ export default function App() {
   }, [theme])
 
   return (
-    <main className="mx-auto max-w-md p-6">
-      <button
-        onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-        className="mb-6 rounded-full bg-accent px-4 py-2 text-sur-accent"
-      >
-        {theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
-      </button>
-      <p className="text-xl">Bonjour,</p>
-      <h1 className="text-4xl font-bold">Ben 👋</h1>
-      <p className="text-discret">Un pas à la fois.</p>
+    <main className="pb-28 mx-auto max-w-md p-6">
+      <Entete theme={theme} changerTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
 
       <CarteSemaine faits={3} total={5} />
 
@@ -45,6 +41,7 @@ export default function App() {
         ))}
       </div>
       <TachesDuJour />
+      <BarreNavigation actif={onglet} choisir={setOnglet} />
     </main>
   )
 }

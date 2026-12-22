@@ -1,0 +1,21 @@
+import { Bell, Moon, Sun } from 'lucide-react'
+
+export default function Entete({ theme, changerTheme }) {
+  return (
+    <header>
+      <div className="flex items-center justify-between">
+        <p className="-rotate-6 text-xs italic">Petits pas,<br />grands résultats →</p>
+        <div className="flex items-center gap-4">
+          <button onClick={changerTheme} aria-label="Changer de thème">
+            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+          <Bell size={20} />
+          <div className="grid h-9 w-9 place-items-center rounded-full bg-accent text-sur-accent">B</div>
+        </div>
+      </div>
+      <p className="mt-6 text-xl">Bonjour,</p>
+      <h1 className="text-4xl font-bold">Ben 👋</h1>
+      <p className="text-sm text-discret">Construis ce que tu aimes, un pas à la fois.</p>
+    </header>
+  )
+}
