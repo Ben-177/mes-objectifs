@@ -17,6 +17,8 @@ export interface Etape {
   id: number
   texte: string
   faite: boolean
+  date?: string
+  heure?: string
 }
 
 export interface Tache {
@@ -30,3 +32,11 @@ export interface Tache {
 
 export const dbTaches = db as typeof db & { taches: EntityTable<Tache, 'id'> }
 db.version(2).stores({ taches: '++id, date' })
+
+export const aujourdhui = () => new Date().toLocaleDateString('en-CA')
+
+export async function sauverEtapes(id: number, etapes: Etape[]) {
+  const faites = etapes.filter((e) => e.faite).length
+  const progression = etapes.length ? Math.round((faites / etapes.length) * 100) : 0
+  await db.objectifs.update(id, { etapes, progression })
+}

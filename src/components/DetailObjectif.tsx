@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type Etape } from '../db'
+import { aujourdhui } from '../db';
 
 export default function DetailObjectif({ id, fermer }: { id: number; fermer: () => void }) {
 
@@ -73,6 +74,13 @@ export default function DetailObjectif({ id, fermer }: { id: number; fermer: () 
                                 x.id === etape.id ? { ...x, faite: !x.faite } : x))} />
                             {etape.texte}
                     </label>
+                    
+                    <button className="text-xs underline"
+                        onClick={() => sauver(etapes.map((x) =>
+                            x.id === etape.id ? { ...x, date: aujourdhui() } : x))}>
+                        {etape.date === aujourdhui() ? 'Prévue ✓' : "Aujourd'hui"}
+                    </button>
+
                     <button
                         onClick={() => {
                         if (confirm(`Supprimer « ${etape.texte} » ?`)) {

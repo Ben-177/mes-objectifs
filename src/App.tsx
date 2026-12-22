@@ -28,7 +28,7 @@ export default function App() {
   }, [theme])
 
   const projets = useLiveQuery(() => db.objectifs.toArray(), []) ?? []
-  const [formulaire, setFormulaire] = useState(false)
+  const [ajout, setAjout] = useState<'choix' | 'objectif' | 'tache' | null>(null)
 
   return (
     <main className="pb-28 mx-auto max-w-md p-6">
@@ -45,8 +45,17 @@ export default function App() {
         ))}
       </div>
       <TachesDuJour />
-      <BarreNavigation ajouter={() => setFormulaire(true)} actif={onglet} choisir={setOnglet} />
-      {formulaire && <FormulaireObjectif fermer={() => setFormulaire(false)} />}
+      <BarreNavigation ajouter={() => setAjout('choix')} actif={onglet} choisir={setOnglet} />
+      {ajout === 'choix' && (
+        <div className="fixed inset-x-0 bottom-24 z-10 mx-auto flex max-w-md justify-end gap-2 px-4">
+          <button onClick={() => setAjout('objectif')} className="rounded-full bg-accent p-3 text-sur-accent">Objectif</button>
+          <button onClick={() => setAjout('tache')} className="rounded-full bg-accent p-3 text-sur-accent">Tâche</button>
+          <button onClick={() => setAjout(null)} className="rounded-full bg-carte p-3">✕</button>
+        </div>)
+      }
+      {ajout === 'objectif' && <FormulaireObjectif fermer={() => setAjout(null)} />}
+      {ajout === 'tache' && <FormulaireTache fermer={() => setAjout(null)} />}
+        
       {selection !== null && <DetailObjectif id={selection} fermer={() => setSelection(null)} />}
         
     </main>
