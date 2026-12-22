@@ -34,7 +34,7 @@ export default function App() {
     <main className="pb-28 mx-auto max-w-md p-6">
       <Entete theme={theme} changerTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
 
-      <CarteSemaine faits={3} total={5} />
+      <CarteSemaine faits={projets.filter((p) => p.progression === 100).length} total={projets.length} />
 
       <h2 className="mt-6 mb-3 text-lg font-semibold">Projets en cours</h2>
       <div className="flex gap-3 overflow-x-auto">

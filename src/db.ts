@@ -18,3 +18,15 @@ export interface Etape {
   texte: string
   faite: boolean
 }
+
+export interface Tache {
+  id: number
+  titre: string
+  categorie: string
+  heure: string
+  date: string
+  faite: boolean
+}
+
+export const dbTaches = db as typeof db & { taches: EntityTable<Tache, 'id'> }
+db.version(2).stores({ taches: '++id, date' })
