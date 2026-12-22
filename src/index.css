@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fond: #f5f4ef;
+  --color-carte: #ffffff;
+  --color-texte: #1f2420;
+  --color-discret: #7a7f78;
+  --color-accent: #26332b;
+  --color-sur-accent: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-fond: #121512;
+  --color-carte: #1d221e;
+  --color-texte: #eef0ea;
+  --color-discret: #9aa29a;
+  --color-accent: #cfe0c8;
+  --color-sur-accent: #17201a;
+}
+
+body {
+  background: var(--color-fond);
+  color: var(--color-texte);
+}
