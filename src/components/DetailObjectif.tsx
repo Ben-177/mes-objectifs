@@ -28,16 +28,27 @@ export default function DetailObjectif({ id, fermer }: { id: number; fermer: () 
         <h2 className="mt-4 text-3xl font-bold">{objectif.titre}</h2>
         <p className="text-discret">{objectif.categorie} • {objectif.progression} %</p>
         <ul className="mt-6 space-y-2">
-          {etapes.map((etape) => (
-            <li key={etape.id}>
-              <label className="flex items-center gap-3 rounded-xl bg-carte p-3">
-                <input type="checkbox" checked={etape.faite}
-                  onChange={() => sauver(etapes.map((x) =>
-                    x.id === etape.id ? { ...x, faite: !x.faite } : x))} />
-                {etape.texte}
-              </label>
-            </li>
-          ))}
+            {etapes.map((etape) => (
+                <li key={etape.id} className="flex items-center rounded-xl bg-carte">
+                    <label className="flex flex-1 items-center gap-3 p-3">
+                        <input type="checkbox" checked={etape.faite}
+                            onChange={() => sauver(etapes.map((x) =>
+                                x.id === etape.id ? { ...x, faite: !x.faite } : x))} />
+                            {etape.texte}
+                    </label>
+                    <button
+                        onClick={() => {
+                        if (confirm(`Supprimer « ${etape.texte} » ?`)) {
+                            sauver(etapes.filter((x) => x.id !== etape.id))
+                        }
+                        }}
+                        aria-label={`Supprimer ${etape.texte}`}
+                        className="p-3 text-discret"
+                    >
+                        ✕
+                    </button>
+                </li>
+            ))}
         </ul>
         <form onSubmit={ajouter} className="mt-4 flex gap-2">
           <input value={texte} onChange={(e) => setTexte(e.target.value)}
