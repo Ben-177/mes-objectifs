@@ -7,6 +7,7 @@ import BarreNavigation from './components/BarreNavigation'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from './db'
 import FormulaireObjectif from './components/FormulaireObjectif'
+import DetailObjectif from './components/DetailObjectif'
 
 
 function themeInitial() {
@@ -19,6 +20,7 @@ export default function App() {
 
   const [onglet, setOnglet] = useState('Accueil')
   const [theme, setTheme] = useState(themeInitial)
+  const [selection, setSelection] = useState<number | null>(null)
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
@@ -37,12 +39,15 @@ export default function App() {
       <h2 className="mt-6 mb-3 text-lg font-semibold">Projets en cours</h2>
       <div className="flex gap-3 overflow-x-auto">
         {projets.map((p) => (
-          <CarteProjet key={p.id} {...p} />
+          <button key={p.id} onClick={() => setSelection(p.id)} className="shrink-0 text-left">
+            <CarteProjet {...p} />
+          </button>
         ))}
       </div>
       <TachesDuJour />
       <BarreNavigation ajouter={() => setFormulaire(true)} actif={onglet} choisir={setOnglet} />
       {formulaire && <FormulaireObjectif fermer={() => setFormulaire(false)} />}
+      {selection !== null && <DetailObjectif id={selection} fermer={() => setSelection(null)} />}
         
     </main>
   )
