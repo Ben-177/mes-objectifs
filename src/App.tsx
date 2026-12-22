@@ -10,6 +10,7 @@ import FormulaireObjectif from './components/FormulaireObjectif'
 import FormulaireTache from './components/FormulaireTache'
 import DetailObjectif from './components/DetailObjectif'
 import Planning from './components/Planning'
+import ListeObjectifs from './components/ListeObjectifs'
 
 
 function themeInitial() {
@@ -53,6 +54,7 @@ export default function App() {
         </>
       )}
       {onglet === 'Planning' && <Planning />}
+      {onglet === 'Objectifs' && <ListeObjectifs ouvrir={setSelection} />}
       
       <BarreNavigation ajouter={() => setAjout('choix')} actif={onglet} choisir={setOnglet} />
       {ajout === 'choix' && (
