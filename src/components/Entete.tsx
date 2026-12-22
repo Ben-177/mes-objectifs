@@ -1,6 +1,6 @@
 import { Bell, Moon, Sun } from 'lucide-react'
 
-export default function Entete({ theme, changerTheme }) {
+export default function Entete({ theme, changerTheme }: {theme: string; changerTheme: () => void}) {
   return (
     <header>
       <div className="flex items-center justify-between">

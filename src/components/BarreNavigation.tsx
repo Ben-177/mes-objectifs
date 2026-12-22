@@ -7,7 +7,7 @@ const onglets = [
   { nom: 'Réglages', Icone: Settings },
 ]
 
-export default function BarreNavigation({ actif, choisir,ajouter }) {
+export default function BarreNavigation({ actif, choisir,ajouter } : {actif: string; choisir: (nom: string) => void; ajouter: () => void}) {
   return (
     <div className="fixed inset-x-0 bottom-0 mx-auto flex max-w-md items-center gap-3 p-4">
       <nav className="flex flex-1 justify-around rounded-full bg-carte p-3 shadow-lg">

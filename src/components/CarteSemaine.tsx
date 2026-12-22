@@ -1,4 +1,4 @@
-export default function CarteSemaine({ faits, total }) {
+export default function CarteSemaine({ faits, total } : {faits: number; total: number}) {
   const pourcent = total ? (faits / total) * 100 : 0
 
   return (

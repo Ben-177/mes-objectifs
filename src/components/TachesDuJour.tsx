@@ -9,7 +9,7 @@ const depart = [
 export default function TachesDuJour() {
   const [taches, setTaches] = useState(depart)
 
-  function basculer(id) {
+  function basculer(id: number) {
     setTaches(taches.map((t) => (t.id === id ? { ...t, faite: !t.faite } : t)))
   }
 

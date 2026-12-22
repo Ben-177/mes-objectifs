@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { db } from '../db'
 
-export default function FormulaireObjectif({ fermer }) {
+export default function FormulaireObjectif({ fermer }: {fermer: () => void }) {
   const [titre, setTitre] = useState('')
   const [categorie, setCategorie] = useState('')
 
-  async function enregistrer(e) {
+  async function enregistrer(e: FormEvent) {
     e.preventDefault()
     if (!titre.trim()) return
     await db.objectifs.add({ titre: titre.trim(), categorie, progression: 0 })

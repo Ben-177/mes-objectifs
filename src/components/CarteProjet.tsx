@@ -1,4 +1,4 @@
-export default function CarteProjet({ titre, categorie, progression }) {
+export default function CarteProjet({ titre, categorie, progression }: {titre : string; categorie: string; progression: number}) {
   return (
     <article className="w-40 shrink-0 rounded-xl bg-carte p-3">
       <h3 className="font-semibold">{titre}</h3>
