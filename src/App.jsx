@@ -4,6 +4,9 @@ import CarteProjet from './components/CarteProjet'
 import TachesDuJour from './components/TachesDuJour'
 import Entete from './components/Entete'
 import BarreNavigation from './components/BarreNavigation'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { db } from './db'
+import FormulaireObjectif from './components/FormulaireObjectif'
 
 
 function themeInitial() {
@@ -11,12 +14,6 @@ function themeInitial() {
   if (sauve) return sauve
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
-
-const projets = [
-  { id: 1, titre: 'Apprendre React', categorie: 'Études', progression: 45 },
-  { id: 2, titre: 'Appli objectifs', categorie: 'Projet', progression: 20 },
-  { id: 3, titre: 'Lire 12 livres', categorie: 'Personnel', progression: 33 },
-]
 
 export default function App() {
 
@@ -27,6 +24,9 @@ export default function App() {
     document.documentElement.classList.toggle('dark', theme === 'dark')
     localStorage.setItem('theme', theme)
   }, [theme])
+
+  const projets = useLiveQuery(() => db.objectifs.toArray(), []) ?? []
+  const [formulaire, setFormulaire] = useState(false)
 
   return (
     <main className="pb-28 mx-auto max-w-md p-6">
@@ -41,7 +41,9 @@ export default function App() {
         ))}
       </div>
       <TachesDuJour />
-      <BarreNavigation actif={onglet} choisir={setOnglet} />
+      <BarreNavigation ajouter={() => setFormulaire(true)} actif={onglet} choisir={setOnglet} />
+      {formulaire && <FormulaireObjectif fermer={() => setFormulaire(false)} />}
+        
     </main>
   )
 }

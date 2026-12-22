@@ -4,7 +4,7 @@ export default function Entete({ theme, changerTheme }) {
   return (
     <header>
       <div className="flex items-center justify-between">
-        <p className="-rotate-6 text-xs italic">Petits pas,<br />grands résultats →</p>
+        <p className="-rotate-6 text-xs italic cursor-default">Petits pas,<br />grands résultats →</p>
         <div className="flex items-center gap-4">
           <button onClick={changerTheme} aria-label="Changer de thème">
             {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
