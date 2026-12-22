@@ -3,8 +3,13 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type Etape } from '../db'
 
 export default function DetailObjectif({ id, fermer }: { id: number; fermer: () => void }) {
+
   const objectif = useLiveQuery(() => db.objectifs.get(id), [id])
   const [texte, setTexte] = useState('')
+  const [edition, setEdition] = useState(false)
+  const [titre, setTitre] = useState('')
+  const [categorie, setCategorie] = useState('')
+
   if (!objectif) return null
   const etapes = objectif.etapes ?? []
 
@@ -21,12 +26,44 @@ export default function DetailObjectif({ id, fermer }: { id: number; fermer: () 
     setTexte('')
   }
 
+  async function modifier(e: FormEvent) {
+    e.preventDefault()
+    if (!titre.trim()) return
+    await db.objectifs.update(id, { titre: titre.trim(), categorie: categorie.trim() })
+    setEdition(false)
+ }
+
   return (
     <div className="fixed inset-0 z-20 overflow-y-auto bg-fond">
       <div className="mx-auto max-w-md p-6">
-        <button onClick={fermer} className="text-discret">‹ Retour</button>
-        <h2 className="mt-4 text-3xl font-bold">{objectif.titre}</h2>
-        <p className="text-discret">{objectif.categorie} • {objectif.progression} %</p>
+        <button onClick={fermer} className="text-discret cursor-pointer"> ‹ retour </button>
+        {edition ? (
+            <form onSubmit={modifier} className="mt-4 space-y-2">
+                <input value={titre} onChange={(e) => setTitre(e.target.value)}
+                    aria-label="Titre" className="w-full rounded-xl bg-carte p-3" />
+                <input value={categorie} onChange={(e) => setCategorie(e.target.value)}
+                    aria-label="Catégorie" className="w-full rounded-xl bg-carte p-3" />
+                <button className="rounded-full bg-accent px-4 py-2 text-sur-accent">Enregistrer</button>
+                <button type="button" onClick={() => setEdition(false)}
+                    className="px-4 py-2 text-discret">Annuler</button>
+            </form>
+        ) : (
+            <>
+                <h2 className="mt-4 text-3xl font-bold">{objectif.titre}</h2>
+                <p className="text-discret">{objectif.categorie} • {objectif.progression} %</p>
+                <button
+                    onClick={() => {
+                        setTitre(objectif.titre)
+                        setCategorie(objectif.categorie)
+                        setEdition(true)
+                    }}
+                    className="mt-2 text-sm underline"
+                >
+                    Modifier
+                </button>
+            </>
+        )}
+
         <ul className="mt-6 space-y-2">
             {etapes.map((etape) => (
                 <li key={etape.id} className="flex items-center rounded-xl bg-carte">
