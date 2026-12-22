@@ -1,5 +1,7 @@
 import { type ChangeEvent } from 'react'
 import { db, aujourdhui } from '../db'
+import Profil from './Profil';
+import { langue, changerLangue, t } from './preferences';
 
 const themes = [['light', 'Clair'], ['dark', 'Sombre'], ['auto', 'Auto']]
 
@@ -37,7 +39,7 @@ export default function Reglages({ theme, choisirTheme }: { theme: string; chois
   return (
     <section>
       <h1 className="text-2xl font-bold">Réglages</h1>
-
+      <Profil />
       <h2 className="mt-6 mb-2 font-semibold">Thème</h2>
       <div className="flex gap-2">
         {themes.map(([valeur, nom]) => (
@@ -54,6 +56,13 @@ export default function Reglages({ theme, choisirTheme }: { theme: string; chois
         Importer
         <input type="file" accept=".json" onChange={importer} className="mt-2 block text-sm" />
       </label>
+        <h2 className="mt-6 mb-2 font-semibold">{t('Langue', 'Language')}</h2>
+        <select value={langue} onChange={(e) => changerLangue(e.target.value)}
+            className="w-full rounded-xl bg-carte p-3">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+        </select>
+
     </section>
   )
 }
