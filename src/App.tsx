@@ -7,7 +7,9 @@ import BarreNavigation from './components/BarreNavigation'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from './db'
 import FormulaireObjectif from './components/FormulaireObjectif'
+import FormulaireTache from './components/FormulaireTache'
 import DetailObjectif from './components/DetailObjectif'
+import Planning from './components/Planning'
 
 
 function themeInitial() {
@@ -32,19 +34,26 @@ export default function App() {
 
   return (
     <main className="pb-28 mx-auto max-w-md p-6">
-      <Entete theme={theme} changerTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
 
-      <CarteSemaine faits={projets.filter((p) => p.progression === 100).length} total={projets.length} />
+      {onglet === 'Accueil' && (
+        <>
+          <Entete theme={theme} changerTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
 
-      <h2 className="mt-6 mb-3 text-lg font-semibold">Projets en cours</h2>
-      <div className="flex gap-3 overflow-x-auto">
-        {projets.map((p) => (
-          <button key={p.id} onClick={() => setSelection(p.id)} className="shrink-0 text-left">
-            <CarteProjet {...p} />
-          </button>
-        ))}
-      </div>
-      <TachesDuJour />
+          <CarteSemaine faits={projets.filter((p) => p.progression === 100).length} total={projets.length} />
+
+          <h2 className="mt-6 mb-3 text-lg font-semibold">Projets en cours</h2>
+          <div className="flex gap-3 overflow-x-auto">
+            {projets.map((p) => (
+              <button key={p.id} onClick={() => setSelection(p.id)} className="shrink-0 text-left">
+                <CarteProjet {...p} />
+              </button>
+            ))}
+          </div>
+          <TachesDuJour />
+        </>
+      )}
+      {onglet === 'Planning' && <Planning />}
+      
       <BarreNavigation ajouter={() => setAjout('choix')} actif={onglet} choisir={setOnglet} />
       {ajout === 'choix' && (
         <div className="fixed inset-x-0 bottom-24 z-10 mx-auto flex max-w-md justify-end gap-2 px-4">
