@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import CarteSemaine from './components/CarteSemaine'
 import CarteProjet from './components/CarteProjet'
+import TachesDuJour from './components/TachesDuJour'
 
 
 function themeInitial() {
@@ -43,7 +44,7 @@ export default function App() {
           <CarteProjet key={p.id} {...p} />
         ))}
       </div>
-
+      <TachesDuJour />
     </main>
   )
 }
