@@ -11,12 +11,11 @@ import FormulaireTache from './components/FormulaireTache'
 import DetailObjectif from './components/DetailObjectif'
 import Planning from './components/Planning'
 import ListeObjectifs from './components/ListeObjectifs'
+import Reglages from './components/Reglages'
 
 
 function themeInitial() {
-  const sauve = localStorage.getItem('theme')
-  if (sauve) return sauve
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return localStorage.getItem('theme') ?? 'auto'
 }
 
 export default function App() {
@@ -25,10 +24,21 @@ export default function App() {
   const [theme, setTheme] = useState(themeInitial)
   const [selection, setSelection] = useState<number | null>(null)
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark')
-    localStorage.setItem('theme', theme)
-  }, [theme])
+  const requete = window.matchMedia('(prefers-color-scheme: dark)')
+const [systemeSombre, setSystemeSombre] = useState(requete.matches)
+const sombre = theme === 'dark' || (theme === 'auto' && systemeSombre)
+
+useEffect(() => {
+  const media = window.matchMedia('(prefers-color-scheme: dark)')
+  const suivre = () => setSystemeSombre(media.matches)
+  media.addEventListener('change', suivre)
+  return () => media.removeEventListener('change', suivre)
+}, [])
+
+useEffect(() => {
+  document.documentElement.classList.toggle('dark', sombre)
+  localStorage.setItem('theme', theme)
+}, [theme, sombre])
 
   const projets = useLiveQuery(() => db.objectifs.toArray(), []) ?? []
   const [ajout, setAjout] = useState<'choix' | 'objectif' | 'tache' | null>(null)
@@ -38,7 +48,7 @@ export default function App() {
 
       {onglet === 'Accueil' && (
         <>
-          <Entete theme={theme} changerTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
+          <Entete theme={sombre ? 'dark' : 'light'} changerTheme={() => setTheme(sombre ? 'light' : 'dark')} />
 
           <CarteSemaine faits={projets.filter((p) => p.progression === 100).length} total={projets.length} />
 
@@ -55,6 +65,7 @@ export default function App() {
       )}
       {onglet === 'Planning' && <Planning />}
       {onglet === 'Objectifs' && <ListeObjectifs ouvrir={setSelection} />}
+      {onglet === 'Réglages' && <Reglages theme={theme} choisirTheme={setTheme} />}
       
       <BarreNavigation ajouter={() => setAjout('choix')} actif={onglet} choisir={setOnglet} />
       {ajout === 'choix' && (
