@@ -22,8 +22,8 @@ export default defineConfig({
         background_color: '#f5f4ef',
         theme_color: '#26332b',
         icons: [
-          { src: 'icone-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icone-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'logo-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'logo-512.png', sizes: '512x512', type: 'image/png' },
         ],
       }
     })
